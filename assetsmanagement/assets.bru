@@ -1,0 +1,20 @@
+meta {
+  name: assets
+  type: http
+  seq: 3
+}
+
+get {
+  url: http://localhost:8080/api/v1/assets
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwicm9sZSI6ImFkbWluIiwiZXhwIjoxNzY1OTY0NjcxLCJpYXQiOjE3NjU4NzgyNzF9.V4ZwSP5J9Eg5WpWsS-twRXULyFmdISU6GbVi6siUqnQ
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

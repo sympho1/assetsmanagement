@@ -1,0 +1,44 @@
+services:
+  db:
+    image: postgres:15-alpine
+    restart: always
+    environment:
+      POSTGRES_USER: ${DB_USER} #yaday
+      POSTGRES_PASSWORD: ${DB_PASSWORD} # password
+      POSTGRES_DB: ${DB_NAME} # assetsmanagement
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5423:5432"
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: always
+    environment:
+      DB_HOST: ${DB_HOST} # db
+      DB_PORT: ${DB_PORT} # 5432
+      DB_USER: ${DB_USER} # yaday
+      DB_PASSWORD: ${DB_PASSWORD} # password
+      DB_NAME: ${DB_NAME} # assetsmanagement
+      JWT_SECRET: "votre-secret-unique-de-32-caracteres-minimum"
+      AUTH_DEBUG: "true"
+
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
